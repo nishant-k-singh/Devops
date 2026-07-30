@@ -1,0 +1,262 @@
+# Kubernetes Commands Used in Minikube
+
+This document contains the Kubernetes (`kubectl`) commands I used while working with a Minikube cluster using the Docker driver on Windows.
+
+---
+
+## 1. Check Cluster Nodes
+
+### Command
+
+```bash
+kubectl get nodes
+```
+
+### Purpose
+
+Displays all nodes in the Kubernetes cluster and shows whether they are in the `Ready` state.
+
+---
+
+## 2. List All Pods
+
+### Command
+
+```bash
+kubectl get pods
+```
+
+### Purpose
+
+Lists all pods in the current namespace along with their status, restart count, and age.
+
+---
+
+## 3. Describe a MongoDB Pod
+
+### Command
+
+```bash
+kubectl describe pod mongo-depl-6c557896c-mkvcq
+```
+
+### Purpose
+
+Shows detailed information about the pod, including events, container image, volumes, networking details, and any errors.
+
+---
+
+## 4. Open Interactive Shell in MongoDB Pod
+
+### Command
+
+```bash
+kubectl exec -it mongo-depl-6c557896c-mkvcq -- sh
+```
+
+### Purpose
+
+Opens a terminal session inside the MongoDB container for troubleshooting and inspection.
+
+---
+
+## 5. Open Interactive Shell in NGINX Pod
+
+### Command
+
+```bash
+kubectl exec -it nginx-deployment-59f86b59ff-6bp5z -- sh
+```
+
+### Purpose
+
+Accesses the NGINX container to check files, processes, or configuration.
+
+---
+
+## 6. Apply Deployment YAML File
+
+### Command
+
+```bash
+kubectl apply -f nginx-deployment.yaml
+```
+
+### Purpose
+
+Creates or updates Kubernetes resources defined in the YAML manifest.
+
+---
+
+## 7. View Deployments
+
+### Command
+
+```bash
+kubectl get deployment
+```
+
+### Purpose
+
+Displays all deployments and their replica status.
+
+---
+
+## 8. View ReplicaSets
+
+### Command
+
+```bash
+kubectl get replicaset
+```
+
+### Purpose
+
+Shows ReplicaSets created by deployments and the number of desired and running pods.
+
+---
+
+## 9. Delete NGINX Deployment
+
+### Command
+
+```bash
+kubectl delete deployment nginx-depl
+```
+
+### Purpose
+
+Deletes the NGINX deployment and the pods managed by it.
+
+---
+
+## 10. Delete MongoDB Deployment
+
+### Command
+
+```bash
+kubectl delete deployment mongo-depl
+```
+
+### Purpose
+
+Removes the MongoDB deployment from the cluster.
+
+---
+
+# Windows CMD Commands Used
+
+## 11. Create Project Directory
+
+### Command
+
+```cmd
+mkdir demok8
+```
+
+### Purpose
+
+Creates a new folder to store Kubernetes manifests and documentation files.
+
+---
+
+## 12. Change Directory
+
+### Command
+
+```cmd
+cd demok8
+```
+
+### Purpose
+
+Moves into the project directory.
+
+---
+
+## 13. Create YAML File from Command Prompt
+
+### Command
+
+```cmd
+copy con nginx-deployment.yaml
+```
+
+### Purpose
+
+Creates a new YAML file directly from the Windows Command Prompt.
+
+---
+
+## 14. View Command History
+
+### Command
+
+```cmd
+doskey /history
+```
+
+### Purpose
+
+Displays all commands executed in the current Command Prompt session.
+
+---
+
+# NGINX Deployment YAML
+
+## File: `nginx-deployment.yaml`
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+```
+
+### Purpose
+
+Deploys one replica of an NGINX container listening on port 80.
+
+---
+
+# Git Commands to Upload to GitHub
+
+Run these commands from the project folder:
+
+```bash
+git add k8s-commands.md nginx-deployment.yaml
+git commit -m "Add Kubernetes commands documentation and nginx deployment YAML"
+git push
+```
+
+These commands add the files to Git, create a commit, and upload them to the GitHub repository.
+
+---
+
+# Learning Summary
+
+During this exercise, I practiced the following Kubernetes concepts:
+
+* Creating deployments using YAML manifests
+* Viewing and managing pods
+* Troubleshooting pods with `kubectl describe`
+* Accessing containers using `kubectl exec`
+* Managing ReplicaSets
+* Deleting deployments
+* Working with Minikube using the Docker driver
+* Documenting command history for future reference
